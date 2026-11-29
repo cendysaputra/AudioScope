@@ -206,8 +206,10 @@ AudioScope/
 ├── README.md                  # public summary; results only from eval runs
 ├── PLAN.md                    # this plan
 ├── docs/
-│   ├── pipeline.svg           # static pipeline figure
-│   └── pipeline.png
+│   ├── pipeline.svg           # static pipeline figure (pipeline.png: raster copy)
+│   ├── process.gif            # animated pipeline on a held-out clip (eval/make_process_gif.py)
+│   ├── results.png            # accuracy per run (eval/plot_results.py)
+│   └── app.png                # Streamlit demo screenshot
 ├── configs/                   # baseline.yaml, augment-*.yaml, transfer-*.yaml
 ├── data/                      # ESC-50 and optional UrbanSound8K (gitignored)
 ├── notebooks/                 # fold checks, spectrogram exploration

@@ -1,0 +1,4 @@
+# Keep the language bar on the code: notebooks are exploration with embedded outputs,
+# eval/runs holds generated results.
+notebooks/*.ipynb linguist-documentation
+eval/runs/** linguist-generated

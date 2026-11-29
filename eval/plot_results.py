@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
+import subprocess
 from pathlib import Path
 
 import matplotlib
@@ -94,7 +96,10 @@ def main() -> None:
     fig.tight_layout()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out, facecolor="white")
-    print(f"wrote {args.out} ({len(runs)} runs)")
+    if shutil.which("pngquant"):  # optional: ~70% smaller, visually identical
+        subprocess.run(["pngquant", "--quality=80-95", "--speed", "1", "--strip", "--force", "--ext", ".png", args.out],
+                       check=False)
+    print(f"wrote {args.out} ({len(runs)} runs, {Path(args.out).stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

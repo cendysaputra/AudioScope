@@ -57,10 +57,9 @@ Every number here is read from a committed `metrics.json` (click a run name), wr
 
 **What the runs show**
 
-- **Pretraining matters most.** Cnn14, pretrained on AudioSet, beats the from-scratch CNN by about 15 points on every fold, even though only its last layers were trained. ResNet-18, pretrained on ImageNet, lands in between at 84.2%.
+- **Pretraining matters most.** Cnn14, pretrained on AudioSet, beats the from-scratch CNN by 13 to 16.5 points on every fold, even though only its last layers were trained. ResNet-18, pretrained on ImageNet, lands in between at 84.2%.
 - **Augmentation barely moved the small CNN.** SpecAugment, mixup, time shift, and noise each stayed within about a point of the baseline. Noise did best: +0.9 points on average, and better on 4 of 5 folds. Stacking all four was worse than the baseline on four folds and tied on the fifth.
-- **The gains on top of Cnn14 are small.** Training `fc1` together with the head added 0.75 points, and averaging with ResNet-18 added another 0.2. Both gains are smaller than the spread between folds.
-- **A better trunk, then more trunks.** The same `fc1` probe on PANNs ResNet38 reached 93.9%, and on Cnn14_16k 93.2%. Averaging the three PANNs probes gave 94.8 ± 1.2%: the best mean, the smallest fold spread of any transfer run, and better than Cnn14 alone on every fold.
+- **After that, more AudioSet trunks beat more tricks.** Training `fc1` on Cnn14 added 0.75 points, and adding the ImageNet ResNet-18 only another 0.2. The same probe on PANNs ResNet38 reached 93.9%, and averaging Cnn14, Cnn14_16k, and ResNet38 gave **94.8 ± 1.2%**. That ensemble is ahead of Cnn14 alone on every fold, by 0.25 to 3 points, and has the smallest fold spread of any transfer run.
 - **The hardest classes** for the best run were helicopter (70%), wind and airplane (77.5% each), and mouse click (85%). Each run directory has its confusion matrix next to `metrics.json` ([best run](eval/runs/ensemble-panns3-v1/confusion_matrix.png)).
 
 For reference, Piczak (2015) reports 81.3% for crowdsourced human listeners (a rough estimate) and 44.3% for the best classical baseline (a random forest on MFCC + ZCR) on the same folds. All model choices above were made on validation splits taken from the training folds; each test fold was scored once.

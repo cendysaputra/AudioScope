@@ -12,6 +12,8 @@ top-5 bars. Use a clip from the checkpoint's held-out fold.
 from __future__ import annotations
 
 import argparse
+import shutil
+import subprocess
 from pathlib import Path
 
 import matplotlib
@@ -68,7 +70,7 @@ def main() -> None:
 
     # waveform
     ax_w.set_xlim(0, seconds)
-    lim = float(np.abs(wave).max()) * 1.1
+    lim = float(wave.abs().max()) * 1.1
     ax_w.set_ylim(-lim, lim)
     (wline,) = ax_w.plot([], [], color=ACCENT, lw=0.6)
     head_w = ax_w.axvline(0, color=INK, lw=1)
@@ -156,7 +158,10 @@ def main() -> None:
     anim = FuncAnimation(fig, update, frames=int(bounds[-1]), blit=False)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     anim.save(args.out, writer=PillowWriter(fps=args.fps))
-    print(f"wrote {args.out}: {int(bounds[-1])} frames, top-1 {names[0]} {100 * probs[top[0]]:.1f}%")
+    if shutil.which("gifsicle"):  # optional: about half the size with no visible change
+        subprocess.run(["gifsicle", "-O3", "--lossy=60", "--no-warnings", "-b", args.out], check=False)
+    print(f"wrote {args.out}: {int(bounds[-1])} frames, {Path(args.out).stat().st_size // 1024} KB, "
+          f"top-1 {names[0]} {100 * probs[top[0]]:.1f}%")
 
 
 if __name__ == "__main__":
